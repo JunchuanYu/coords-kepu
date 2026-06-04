@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>矿山遥感核查 · 坐标系科普</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#165DFF',
+            earth: '#8B4513',
+            map: '#3CB371',
+            gis: '#FF6B35',
+          },
+          fontFamily: {
+            sans: ['Microsoft YaHei', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .card-shadow { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+      .title-highlight { border-left: 4px solid #165DFF; padding-left: 12px; }
+      .concept-box { background: #f8fafc; border-radius: 12px; padding: 16px; margin: 12px 0; }
+      .img-container { text-align: center; margin: 16px 0; }
+      .img-container img { max-width: 100%; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.12); }
+      .img-caption { font-size: 12px; color: #666; margin-top: 6px; }
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-800 font-sans">
+  <header class="bg-white shadow-sm">
+    <div class="container mx-auto px-4 py-5 flex justify-between items-center max-w-4xl">
+      <h1 class="text-xl md:text-2xl font-bold text-primary">
+        <i class="fa fa-map-marker mr-2"></i>矿山遥感野外核查 · 坐标系科普
+      </h1>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-8 max-w-4xl">
+    <div class="bg-primary/10 rounded-xl p-6 mb-8">
+      <h2 class="text-lg font-bold mb-3 title-highlight">一句话看懂核心</h2>
+      <p class="text-lg leading-relaxed">
+        地球是圆的，地图是平的。把圆球表面变成平面图纸，就需要<strong>“投影”</strong>。
+        而<strong>“坐标系”</strong>就是描述位置的那套规则。
+        用<strong>度分秒</strong>是因为我们在球面上用角度定位；
+        用<strong>米</strong>是因为我们在平面上用距离测量。
+      </p>
+    </div>
+
+    <section class="mb-10">
+      <div class="bg-white rounded-xl p-6 card-shadow">
+        <h2 class="text-xl font-bold mb-4 text-primary title-highlight">示意图</h2>
+        <div class="img-container">
+          <img src="https://mms1.baidu.com/it/u=2044461813,3208599809&fm=253&app=138&f=JPEG?w=479&h=264" alt="地理坐标系（球面）→ 投影 → 投影坐标系（平面）" />
+          <div class="img-caption">地理坐标系（球面，经纬度）→ 投影 → 投影坐标系（平面，米坐标）</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-bold mb-4 text-primary title-highlight">1. 为什么会有不同的“坐标系”？</h2>
+      <div class="bg-white rounded-xl p-6 card-shadow">
+        <p class="mb-4">
+          就像不同的<strong>“地址系统”</strong>，地球上最常用的定位规则可以理解成两大类：
+          <strong>在球面上用角度报位置（经纬度）</strong>，以及<strong>投影到平面后用距离报位置（米坐标）</strong>。
+        </p>
+
+        <div class="flex flex-col md:flex-row gap-4">
+          <div class="flex-1 concept-box">
+            <h3 class="font-bold text-earth mb-2">地理坐标系（单位：度分秒）</h3>
+            <p><strong>类比：</strong>地球像一颗橘子，经纬度就像橘子上的“横竖线条”。</p>
+            <p>你说“北纬40度，东经116度”，就像说“商场三楼西北角第5根柱子”——这是<strong>角度位置</strong>。</p>
+            <p class="mt-2 font-semibold">特点：</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>坐标是角度（°′″）</li>
+              <li>不适合直接量距离（尤其经度方向：不同纬度对应公里数不同）</li>
+              <li>适合全球定位（GPS、原始卫星数据表达）</li>
+            </ul>
+            <p class="mt-2"><strong>常用：</strong>WGS84（全球 GPS 常用）</p>
+          </div>
+
+          <div class="flex-1 concept-box">
+            <h3 class="font-bold text-map mb-2">投影坐标系（单位：米）</h3>
+            <p><strong>类比：</strong>把橘子皮剥下压平成地图，“投影”就是固定的<strong>压平方法</strong>。</p>
+            <p>压平后就能用直尺量“向东、向北走了多少米”，方便算距离、面积。</p>
+            <p class="mt-2 font-semibold">特点：</p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>坐标是长度（米）</li>
+              <li>可直接算距离、面积、缓冲区</li>
+              <li>适合制图、外业测量、工程计算</li>
+            </ul>
+            <p class="mt-2"><strong>常用投影：</strong>UTM、高斯-克吕格（GK）</p>
+            <p class="text-sm text-gray-600 mt-1">
+              注：<span class="font-semibold">CGCS2000</span>通常指“国家大地坐标基准（Datum）”，不是投影本身。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-bold mb-4 text-primary title-highlight">2. 为什么有的用“度分秒”，有的用“米”？</h2>
+      <div class="bg-white rounded-xl p-6 card-shadow">
+        <div class="mb-6">
+          <h3 class="font-bold text-earth mb-2">用 度分秒（例：116°23′14″E）→ 我在球面上</h3>
+          <p>这是<strong>角度单位</strong>。</p>
+          <p>想象你站在<strong>地球中心</strong>看地面点，视线在经纬方向张开的角度。</p>
+          <p class="mt-2"><strong>用途：</strong>卫星原始数据表达、GPS定位、全球范围使用。</p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-map mb-2">用 米（例：E=500000m，N=4400000m）→ 我在平面上</h3>
+          <p>这是<strong>长度单位</strong>。</p>
+          <p>球面压平后，从规定原点<strong>向东、向北</strong>量了多少米。</p>
+          <p class="mt-2"><strong>用途：</strong>外业找点、测量、算面积、地图绘制、矿山核查定位。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-bold mb-4 text-primary title-highlight">3. UTM 投影 和 CGCS2000 有什么区别？</h2>
+      <div class="bg-white rounded-xl p-6 card-shadow">
+        <p class="mb-4"><strong>最简单区分：</strong>UTM 是<strong>投影方法 + 分带规则</strong>；CGCS2000 是<strong>大地坐标基准（Datum）</strong>。</p>
+
+        <div class="flex flex-col md:flex-row gap-4">
+          <div class="flex-1 concept-box">
+            <h3 class="font-bold text-gis mb-2">UTM（投影 / 分带规则）</h3>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>把全球按经度分成若干条带（常见 6° 分带）</li>
+              <li>每条带有自己的中央经线</li>
+              <li>输出通常是 E/N 的米坐标，便于量算</li>
+            </ul>
+          </div>
+
+          <div class="flex-1 concept-box">
+            <h3 class="font-bold text-primary mb-2">CGCS2000（基准 / Datum）</h3>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>中国国家大地坐标基准（可理解为“地球参考尺子/框架”）</li>
+              <li>可搭配不同投影使用（如 GK、UTM 等，按项目要求）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-4 p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded">
+          <p class="font-semibold">一句话总结：</p>
+          <p>UTM = 投影+分带规则；CGCS2000 = 国家基准（Datum）。</p>
+          <p class="text-sm text-gray-700 mt-1">工作表达时，建议写全：<strong>基准 + 投影 + 带号/中央经线</strong>，避免歧义。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-10">
+      <h2 class="text-xl font-bold mb-4 text-primary title-highlight">4. 野外核查为什么必须知道：坐标系 + 中央经线（或带号）？</h2>
+      <div class="bg-white rounded-xl p-6 card-shadow">
+        <h3 class="font-bold mb-2">核心原因：<strong>“米坐标数字”必须配套“写法说明”</strong></h3>
+        <p class="mb-4">
+          同一地点，在不同基准/不同投影/不同分带下，坐标数字会<strong>不一样</strong>。
+          如果外业设备或底图设置的坐标系与数据来源不一致，就会出现<strong>整体偏移</strong>（几十米到几百米，甚至更大）。
+        </p>
+
+        <h3 class="font-bold mb-2">为什么必须知道<strong>中央经线</strong>？</h3>
+        <p>很多投影会“分带”。<strong>中央经线</strong>就是每个带的参考中线，带号/中央经线不对，平面坐标就对不上底图。</p>
+        <ul class="list-disc pl-5 space-y-1 mt-2">
+          <li>中央经线错 → 分带错 → 底图整体偏移</li>
+          <li>常见还要确认：3°带/6°带、是否有假东/假北、坐标顺序（E/N）</li>
+        </ul>
+
+        <div class="mt-6 p-4 bg-red-50 border-l-4 border-red-500 rounded">
+          <p class="font-bold text-red-600">外业核查规则（按“数据说明/项目要求”执行）</p>
+          <ol class="list-decimal pl-5 mt-2 space-y-1">
+            <li>先确认数据来源的<strong>基准</strong>（如 CGCS2000 / WGS84）</li>
+            <li>再确认<strong>投影类型</strong>（UTM / GK 等）</li>
+            <li>如果是投影米坐标：确认<strong>带号/中央经线</strong>与<strong>3°/6°分带</strong></li>
+            <li>让手持设备/电脑底图/坐标表的设置<strong>完全一致</strong></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="mb-10">
+      <div class="bg-primary/5 rounded-xl p-6 border border-primary/20">
+        <h2 class="text-lg font-bold mb-3 title-highlight">全篇快速总结</h2>
+        <ul class="space-y-2">
+          <li><i class="fa fa-check-circle text-primary mr-2"></i>地球是圆的，地图是平的 → 投影就是压平方法</li>
+          <li><i class="fa fa-check-circle text-primary mr-2"></i>地理坐标系=球面=度分秒=更适合全球表达</li>
+          <li><i class="fa fa-check-circle text-primary mr-2"></i>投影坐标系=平面=米=更方便量算距离/面积与外业底图</li>
+          <li><i class="fa fa-check-circle text-primary mr-2"></i>CGCS2000=国家基准（Datum），UTM=投影+分带规则</li>
+          <li><i class="fa fa-check-circle text-primary mr-2"></i>外业核查：基准+投影+带号/中央经线要一致，否则会整体偏移</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-gray-800 text-white py-6">
+    <div class="container mx-auto px-4 text-center max-w-4xl">
+      <p>矿山遥感野外核查 · 坐标系科普说明</p>
+    </div>
+  </footer>
+</body>
+</html>
